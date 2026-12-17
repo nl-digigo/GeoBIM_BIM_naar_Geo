@@ -2,13 +2,34 @@ let respecConfig = {
   useLogo: true,
   useLabel: true,
 
+  logos: [
+    {
+      src: "https://docs.geostandaarden.nl/media/Geonovum.svg",
+      url: "https://www.geonovum.nl",
+      alt: "Geonovum",
+      id: "geonovum-logo",
+      width: 100,
+      height: 42,
+      side: "right",
+      },
+    {
+      src: "https://www.digigo.nu/wp-content/themes/sage/public/images/logo.56e780.png",
+      url: "https://www.digigo.nu",
+      alt: "digiGO",
+      id: "digigo-logo",
+      width: 100,
+      height: 42,
+      side: "right",
+    },
+  ],
+
   // TODO: title is verplicht! Neem hieronder de titel van het document op
   title: "GeoBIM BIM naar Geo brengen",
   //-- specStatus is verplicht! (activeer 1 van de volgende)
   //specStatus: "wv",                 // Werkversie
-  specStatus: "cv",               // Consultatieversie
+  //specStatus: "cv",               // Consultatieversie
   //specStatus: "vv",               // Versie ter vaststelling
-  //specStatus: "def",              // Vastgestelde versie
+  specStatus: "def",              // Vastgestelde versie
   //specStatus: "basis",            // Basis Document
 
   //-- specType is verplicht bij alle andere dan BASIS
@@ -24,7 +45,7 @@ let respecConfig = {
 
   //-- pubDomain is verplicht! (komt in de URL)
   //-- zie: https://geonovum.github.io/handleiding-tooling/ReSpec/#pubdomain
-  pubDomain: "geobim",
+  pubDomain: "https://www.digigo.nu/ilsen-en-richtlijnen/tools-voor-informatiemanagement/praktijkrichtlijn-geopositionering/",
 
   //-- license: voor de geldende gebruiksvoorwaarden. Default is cc-by.
   //license: "cc-by-nd",            // bronvermelding, geen afgeleide werken (default)
@@ -33,16 +54,18 @@ let respecConfig = {
 
   //-- TODO shortName is verplicht! (komt in de URL: kies logische afkorting)
   shortName: "GeoBIM_BIM_naar_Geo",
-  
+  thisVersion: "https://nl-digigo.github.io/GeoBIM_BIM_naar_Geo/",
+  latestVersion: "https://nl-digigo.github.io/GeoBIM_BIM_naar_Geo/",
+
   //edDraftURI = De URI van de draft version. Deze wordt automatisch afgeleid van de github URI; maar kan hier overschreven worden. 
 	//edDraftURI: ["https://geonovum.github.io", "/", "shortName"],
 
   //-- publishDate is verplicht. Als je werkversie gekozen hebt  dan pakt Respec
   //-- de pushdate maar de publishDate is nog steeds verplicht.
-  publishDate: "2025-03-28",
+  publishDate: "2026-12-17",
   
   //-- publishVersion is verplicht. Hij mag wel leeg zijn [], maar niet de lege string zijn "".
-  publishVersion: [],
+  publishVersion: "1.0.0",
  
   //-- Voor dit blok geldt: alleen als er eerdere versies zijn en altijd beide aan/uit! 
   //previousPublishDate: "2014-05-01",
@@ -100,7 +123,7 @@ let respecConfig = {
 
   // TODO: Vul de github URL in.
   //neem hier de URL van de github repository op waar het respec document in staat
-  github: "https://github.com/Geonovum/GeoBIM_BIM_naar_Geo",
+  github: "https://github.com/nl-digigo/GeoBIM_BIM_naar_Geo",
 
   // Create PDF and link to file in header (optional):
   // TODO: Change the filename as preferred.

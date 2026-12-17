@@ -4,17 +4,33 @@ Dit hoofdstuk laat zien hoe de methodes van BIM naar Geo brengen in de praktijk 
 
 ## Overzicht van applicaties
 
+De eerste vier kolommen laten zien of applicaties ondersteunen in de methodes uit het hoofdstuk [Methodes van BIM naar Geo brengen](#methodes-van-bim-naar-geo-brengen):
+
+- [BIM/IFC direct openen](#direct-bim-ifc-openen-in-geo): de applicatie opent het BIM-model zonder aparte conversiestap, samen met Geo-data.
+- [1-op-1-vertaling](#directe-1-op-1-vertaling): de applicatie zet ieder BIM-object om naar een object in een GIS-formaat.
+- [Gefilterde 1-op-1-vertaling](#gefilterde-1-op-1-vertaling): de applicatie zet alleen een selectie van BIM-objecten om, bijvoorbeeld op IFC-klasse.
+- [Shell-extractie](#shell-extractie): de applicatie leidt uit het BIM-model een gesloten schil van het object af.
+
+De laatste twee kolommen geven aan of de applicatie een resultaat kan wegschrijven naar CityGML of CityJSON, met een LoD die aansluit op de LoD-indeling van deze standaarden.
+
 | Applicatie | BIM/IFC direct openen | 1-op-1-vertaling | Gefilterde 1-op-1-vertaling | Shell-extractie | CityGML LoD support | CityJSON LoD support |
 | - | - | - | - | - | - | - |
-| ESRI ArcGIS Pro| ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| ESRI ArcGIS Pro| ✅ | ✅ | ✅ | ❌ <sup>1</sup> | 🟡 <sup>2</sup> | ❌ |
 | IFC2GeoJSON | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| Safe Software FME | ❌ | ✅ | ✅ | ❌ | ✅  | ❌ |
+| Safe Software FME | ❌ | ✅ | ✅ | ❌ | 🟡 <sup>3</sup>  | ❌ |
 | IfcConvert | ❌ | ✅ | ✅ | ❌ | ❌ | ❌ |
 | BIMShell | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
 | IfcEnvelopeExtractor | ❌ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-✅ = volledige support
-❌ = geen support
+✅ = volledige support: standaardfunctie, zonder eigen inrichting of handmatige bewerking<br>
+🟡 = gedeeltelijke support: mogelijk, maar met een extensie, extra conversiestap of eigen inrichting<br>
+❌ = geen support: niet mogelijk, of alleen te benaderen met handmatige bewerking
+
+<sup>1</sup> ArcGIS Pro kan objecten selecteren die tot de buitenkant van een BIM (IFC) behoren, maar leidt daar geen gesloten schil uit af. Met aanvullende handmatige geometriebewerkingen is een resultaat te bereiken dat dichter bij een gesloten schil ligt. Omdat dit geen standaardfunctie is, is hier 'geen support' aangegeven.
+
+<sup>2</sup> De extensie ArcGIS Data Interoperability beschikt over een IFC-reader en een CityGML-writer. Hiermee kan de gebruiker zelf een conversie van IFC naar CityGML inrichten en daarbij de gewenste LoD instellen. De LoD wordt niet automatisch uit het IFC-model afgeleid.
+
+<sup>3</sup> De voorbeelden van Safe Software voor de conversie van IFC naar CityGML LoD2 en LoD3 zijn gemaakt met IFC-readers die sinds FME 2025.0 deprecated zijn. Voor de opvolgers is geen vergelijkbaar uitgewerkt voorbeeld gevonden. De gebruiker moet de conversie daarom zelf opnieuw inrichten.
 
 
 # BIM-bestanden in een GIS-omgeving brengen

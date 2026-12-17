@@ -493,3 +493,10 @@ Voor het grootschalig streamen en renderen van BIM-modellen is de OGC-standaard 
 
 Voor meer informatie, zie de handreiking 3D Tiling [[3DTILING]] en zie convertors als [ifc2b3dm](https://github.com/Erfan-Shooraj/ifc2b3dm). Er zijn ook betaalde converters of add-ins [Cesium-Revit-add-in](https://cesium.com/blog/2024/12/03/cesium-design-tiler-and-revit-add-in/) die men kan gebruiken. 
 
+Het [rapport 3D standaard basisregistraties](https://geonovum.github.io/3d-standaard-rapport/#afweging-tussen-3d-tiles-en-i3s) beveelt aan om 3D Tiles voor streaming en visualisatie te gebruiken. 
+
+## I3S 
+
+Naast 3D Tiles is ook de OGC-standaard I3S (Indexed 3D Scene Layer) [[I3S]] te gebruiken voor het streamen en visualiseren van omvangrijke 3D-data, zoals BIM-modellen, 3D-objecten en puntenwolken. I3S deelt de data op in een hiërarchie van nodes, waardoor het formaat kan schakelen tussen verschillende Level of Detail. Een scene layer kan als webservice worden aangeboden of als bestand worden uitgewisseld in een Scene Layer Package (.slpk). Voor BIM-modellen kent I3S een apart type, de Building Scene Layer, die de indeling van het model in disciplines en categorieën behoudt. De attributen van objecten worden apart van de geometrie opgeslagen en kunnen in de viewer worden opgevraagd en gebruikt om te filteren. Ook I3S is primair bedoeld voor visualisatie en niet voor het modelleren of analyseren van modellen.
+
+Voor meer informatie, zie de [I3S-specificatie op GitHub](https://github.com/Esri/i3s-spec). Een BIM-model kan met de tool [Create Building Scene Layer Content](https://doc.esri.com/en/arcgis-pro/latest/tool-reference/data-management/create-building-scene-layer-package.html) in ArcGIS Pro naar I3S worden omgezet. 
